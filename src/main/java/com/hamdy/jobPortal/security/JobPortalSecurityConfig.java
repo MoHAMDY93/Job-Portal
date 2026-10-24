@@ -59,6 +59,7 @@ public class JobPortalSecurityConfig {
                     requests.anyRequest().denyAll();
                 })
                 .csrf(csrfConfig -> csrfConfig
+                        .ignoringRequestMatchers("/jobportal/actuator/**")
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                         .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
                 .cors(corsConfig->corsConfig.configurationSource(corsConfigurationSource()))

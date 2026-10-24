@@ -59,7 +59,7 @@ public class JobController {
     }
 
     @PatchMapping("/applications/employer")
-    public ResponseEntity<String> updateJobApplication(
+    public ResponseEntity<String> updateJobApplication( 
             @RequestBody @Valid UpdateJobApplicationDto updateJobApplicationDto) {
         boolean isUpdated = jobService.updateJobApplication(updateJobApplicationDto);
         if(!isUpdated) {
