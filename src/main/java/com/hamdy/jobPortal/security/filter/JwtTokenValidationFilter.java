@@ -44,8 +44,7 @@ public class JwtTokenValidationFilter extends OncePerRequestFilter {
                 String jwt = authHeader.substring(7); // Remove 'Bearer ' prefix
                 Environment env = getEnvironment();
                 if (null != env) {
-                    String secret = env.getProperty(ApplicationConstants.JWT_SECRET_KEY,
-                            ApplicationConstants.JWT_SECRET_DEFAULT_VALUE);
+                    String secret = env.getRequiredProperty(ApplicationConstants.JWT_SECRET_KEY);
                     SecretKey secretKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
                     if (null != secretKey) {
                         Claims claims = Jwts.parser().verifyWith(secretKey)
