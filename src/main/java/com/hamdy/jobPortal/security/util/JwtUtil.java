@@ -44,8 +44,7 @@ public class JwtUtil {
         if (profiles.contains("prod"))
             expirationHours = jwtProdExpirationInHours;
 
-        String secret = env.getProperty(ApplicationConstants.JWT_SECRET_KEY,
-                ApplicationConstants.JWT_SECRET_DEFAULT_VALUE);
+        String secret = env.getRequiredProperty(ApplicationConstants.JWT_SECRET_KEY);
         SecretKey secretKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         var fetchedUser = (JobPortalUser) authentication.getPrincipal();
         jwtToken = Jwts.builder().issuer(jwtIssuer).subject(jwtSubject)
